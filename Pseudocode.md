@@ -11,5 +11,5 @@
 * Read the minimum resolution from the .conf file (Python)
 * For each image file in the working directory (Python)
   * If file has no resolution, move to next file
-  * If resolution >= minimum resolution, move to the next file 
+  * If resolution ≥ minimum resolution, move to the next file 
   * If resolution < minimum resolution, delete file and move to the next file 
