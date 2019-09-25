@@ -1,16 +1,31 @@
-* Read working directory from .conf file (Bash)
-* Switch to working directory (Bash)
-* For each file in working directory (Bash)
-  * If file extension is ZIP or RAR, move to the next file
-  * If file extension is CBZ, rename file with extension ZIP, then move to the next file
-  * If file extension is CBR, rename file with extension RAR, then move to the next file
-* For each file in the working directory (Bash)
-  * If file extension is not ZIP or RAR, move to the next file
-  * If file extension is ZIP or RAR, extract to current path with automatic rename
-* Flatten any resulting child directories so that all file contents are in the same working directory (Bash)
-* Read the minimum resolution from the .conf file (Python)
-* For each image file in the working directory (Python)
-  * If file has no resolution, move to next file
-  * If resolution ≥ minimum resolution, move to the next file 
-  * If resolution < minimum resolution, delete file and move to the next file 
-* Exit (Bash)
+* Read working directory from .conf file
+* Switch to working directory
+* For each file in working directory 
+  * If file extension is .zip or .rar 
+    * Move to the next file in working directory
+  * If file extension is .cbz
+    * Replace `.cbz` in filename with `.zip`
+    * Move to the next file in working directory
+  * If file extension is .cbr
+    * Replace `.cbr` in filename with `.rar`
+    * Move to the next file in working directory
+* For each file in the working directory
+  * If file extension is not .zip or .rar
+    * Move to the next file in working directory
+  * If file extension is .zip
+    * Extract the file to current path with automatic rename of extracted contents
+    * Move to the next file in working directory
+  * If file extension is .rar
+    * Extract the file to current path with automatic rename of extracted contents 
+    * Move to the next file in working directory
+* Flatten any resulting child directories with automatic rename so that all files are at the top level of the working directory
+* Read the minimum resolution from the .conf file
+* For each image file in the working directory
+  * If file has no resolution
+    * Move to the next file in working directory
+  * If resolution ≥ minimum resolution
+    * Move to the next file in working directory
+  * If resolution < minimum resolution
+    * Delete file
+    * Move to the next file in working directory
+* Exit
