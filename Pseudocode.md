@@ -1,4 +1,7 @@
-* Read working directory from .conf file
+* Open .conf file
+  * Read working directory
+  * Read `MinimumResolution`
+  * Read `MinimumOrthoganalResolution` (this is the other half of the the resolution tuple, e.g. 2160 or 3840 for 16:9 4K)
 * Switch to working directory
 * For each file in working directory 
   * If file extension is .zip or .rar 
@@ -23,9 +26,10 @@
 * For each image file in the working directory
   * If file has no resolution
     * Move to the next file in working directory
-  * If resolution ≥ minimum resolution
-    * Move to the next file in working directory
-  * If resolution < minimum resolution
-    * Delete file
-    * Move to the next file in working directory
+  * If file has resolution
+    * Set `MinimumDimension = Min(HorizontalFileSize, VerticalFileSize)`
+    * Set `MaximumDimension = Max(HorizontalFileSize, VerticalFileSize)`    
+    * If `MinimumResolution > MinimumDimension` OR `MaximumResolution > MaximumDimension`
+      * Delete file
+      * Move to next file in working directory
 * Exit
