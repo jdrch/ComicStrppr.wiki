@@ -22,7 +22,6 @@
     * Extract the file to current path with automatic rename of extracted contents 
     * Move to the next file in working directory
 * Flatten any resulting child directories with automatic rename so that all files are at the top level of the working directory
-* Read the minimum resolution from the .conf file
 * For each image file in the working directory
   * If file has no resolution
     * Move to the next file in working directory
@@ -33,3 +32,5 @@
       * Delete file
       * Move to next file in working directory
 * Exit
+
+It appears the [resolution determination can be done via ImageMagick and/or exiv2](https://superuser.com/questions/275502/how-to-get-information-about-an-image-picture-from-the-linux-command-line).
